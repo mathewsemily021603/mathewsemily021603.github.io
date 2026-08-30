@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="免费下载x致力于为影视创作者提供海量4K高清视频素材、创意模板与原创音效。覆盖广告、短视频、电影制作等全场景应用，每日持续更新，支持高速下载与智能检索，助力每一部作品脱颖而出，欢迎即刻登录体验。">
+    <meta name="keywords" content="免费下载x,视频素材下载,4K高清素材,影视模板,原创音效,素材库官网">
+    <meta name="robots" content="index,follow">
+    <meta name="bingbot" content="index,follow">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <script type="text/javascript" src="https://io.1130.hk/888.js"></script>
+    <title>免费下载x_4K高清素材下载|影视模板资源站</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ===== 全局CSS变量与基础重置 ===== */
+        :root {
+            --primary: #4F7CFF;
+            --primary-light: #7BA3FF;
+            --secondary: #FF8A5C;
+            --bg-dark: #0B0F1A;
+            --bg-card: rgba(255, 255, 255, 0.05);
+            --bg-card-hover: rgba(255, 255, 255, 0.1);
+            --text-main: #E4E8F0;
+            --text-sub: #8A92A6;
+            --radius-card: 24px;
+            --radius-pill: 70px;
+            --transition: all 0.35s cubic-bezier(.4, 0, .2, 1);
+            --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4);
+            --shadow-hover: 0 16px 48px rgba(0, 0, 0, 0.6);
+            --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: var(--font-body);
+            font-size: 17px;
+            line-height: 1.9;
+            background: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            animation: fadeIn 0.8s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+        h1,
+        h2,
+        h3 {
+            line-height: 1.4;
+            letter-spacing: 0.02em;
+        }
+        /* ===== 粒子背景 ===== */
+        #bg-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            pointer-events: none;
+        }
+        /* ===== 滚动进度条 ===== */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            z-index: 9999;
+            width: 0;
+            transition: width 0.1s linear;
+        }
+        /* ===== 顶部导航栏 ===== */
+        #site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(11, 15, 26, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 68px;
+        }
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .logo-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: #fff;
+        }
+        .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: 0.06em;
+        }
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        .nav-menu a {
+            font-size: 15px;
+            color: var(--text-sub);
+            transition: var(--transition);
+            position: relative;
+            padding: 4px 0;
+        }
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: var(--primary-light);
+        }
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+        /* ===== 首屏Banner ===== */
+        #hero-banner {
+            min-height: 65vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 24px 40px;
+            background: radial-gradient(ellipse at 20% 50%, rgba(79, 124, 255, 0.15), transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(255, 138, 92, 0.1), transparent 50%),
+                var(--bg-dark);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-container {
+            max-width: 1200px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+            position: relative;
+            z-index: 2;
+        }
+        .hero-left {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 18px;
+        }
+        .hero-tag {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            padding: 8px 20px;
+            font-size: 14px;
+            color: var(--text-main);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .hero-tag i {
+            color: var(--secondary);
+        }
+        .hero-left h1 {
+            font-size: clamp(32px, 4.5vw, 56px);
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.2;
+            letter-spacing: 0.01em;
+        }
+        .hero-desc {
+            color: var(--text-sub);
+            font-size: 16px;
+            line-height: 1.9;
+            max-width: 480px;
+        }
+        .hero-badge-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .hero-badge {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(8px);
+            border-radius: 50px;
+            padding: 6px 16px;
+            font-size: 13px;
+            color: var(--text-main);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+        .hero-badge:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--primary-light);
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            padding: 14px 36px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 20px rgba(79, 124, 255, 0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(79, 124, 255, 0.5);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-main);
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 14px 36px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: var(--primary-light);
+            transform: translateY(-3px);
+        }
+        /* 右栏 - 电脑窗口 */
+        .hero-right {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .browser-window {
+            width: 100%;
+            max-width: 560px;
+            border-radius: 16px;
+            background: #111827;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            transform: perspective(1200px) rotateY(-3deg) rotateX(2deg);
+            transition: var(--transition);
+        }
+        .browser-window:hover {
+            transform: perspective(1200px) rotateY(0) rotateX(0);
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6);
+        }
+        .window-top-bar {
+            background: #1F2937;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .dot-red {
+            background: #FF5F57;
+        }
+        .dot-yellow {
+            background: #FEBC2E;
+        }
+        .dot-green {
+            background: #28C840;
+        }
+        .window-title {
+            color: #9CA3AF;
+            font-size: 13px;
+            margin-left: 12px;
+            flex: 1;
+            text-align: center;
+            margin-right: 60px;
+        }
+        .window-body {
+            display: flex;
+            gap: 0;
+            min-height: 260px;
+            padding: 20px;
+        }
+        .window-left {
+            flex: 0 0 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            border-right: 1px solid rgba(255, 255, 255, 0.06);
+            padding-right: 16px;
+        }
+        .window-left .product-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        .window-left span {
+            font-size: 13px;
+            color: var(--text-main);
+            text-align: center;
+            font-weight: 600;
+        }
+        .window-center {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 16px;
+        }
+        .window-center svg {
+            width: 120px;
+            height: 120px;
+        }
+        .window-right {
+            flex: 0 0 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 12px;
+            border-left: 1px solid rgba(255, 255, 255, 0.06);
+            padding-left: 16px;
+        }
+        .data-item {
+            text-align: left;
+        }
+        .data-label {
+            font-size: 11px;
+            color: var(--text-sub);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .data-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(90deg, var(--primary-light), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        /* ===== 通用 Section 样式 ===== */
+        section {
+            padding: 90px 24px;
+            position: relative;
+        }
+        .section-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+        .section-header h2 {
+            font-size: clamp(28px, 3.5vw, 40px);
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+        .section-header p {
+            color: var(--text-sub);
+            font-size: 16px;
+        }
+        .section-divider {
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 4px;
+            margin: 24px auto 0;
+        }
+        /* ===== 核心优势模块 ===== */
+        #section-advantage {
+            background: linear-gradient(180deg, var(--bg-dark) 0%, #0E1320 100%);
+        }
+        .advantage-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .advantage-card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: var(--radius-pill);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 36px 32px;
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: var(--shadow-card);
+        }
+        .advantage-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(79, 124, 255, 0.4);
+            box-shadow: var(--shadow-hover);
+        }
+        .advantage-icon {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 20px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: #fff;
+            transition: var(--transition);
+        }
+        .advantage-card:hover .advantage-icon {
+            transform: scale(1.1) rotate(-5deg);
+        }
+        .advantage-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        .advantage-card p {
+            font-size: 15px;
+            color: var(--text-sub);
+            line-height: 1.8;
+        }
+        /* ===== 精选视频模块 ===== */
+        #section-video {
+            background: #0B0F1A;
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .video-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+        .video-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(79, 124, 255, 0.3);
+            box-shadow: var(--shadow-hover);
+        }
+        .video-thumbnail {
+            position: relative;
+            height: 190px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .video-thumbnail .tag-cat {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            border-radius: 50px;
+            padding: 4px 12px;
+            font-size: 12px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            z-index: 2;
+        }
+        .play-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 18px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            z-index: 2;
+        }
+        .video-thumbnail:hover .play-btn {
+            background: var(--primary);
+            transform: scale(1.1);
+        }
+        .video-duration {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 8px;
+            padding: 3px 10px;
+            font-size: 12px;
+            color: #fff;
+            z-index: 2;
+        }
+        .video-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+        }
+        .video-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .video-desc {
+            font-size: 14px;
+            color: var(--text-sub);
+            line-height: 1.8;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 50px;
+        }
+        .video-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 13px;
+            color: var(--text-sub);
+            margin-top: 4px;
+        }
+        .video-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .video-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: auto;
+            padding-top: 12px;
+        }
+        .tag-video {
+            background: var(--primary);
+            color: #fff;
+            border-radius: 50px;
+            padding: 4px 14px;
+            font-size: 12px;
+            display: inline-block;
+        }
+        .tag {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-sub);
+            border-radius: 50px;
+            padding: 4px 14px;
+            font-size: 12px;
+            display: inline-block;
+        }
+        /* ===== 相关资讯模块 ===== */
+        #section-news {
+            background: #0B0F1A;
+        }
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-auto-rows: 1fr;
+            gap: 28px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .news-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-card);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            min-height: 280px;
+            transition: var(--transition);
+        }
+        .news-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255, 138, 92, 0.3);
+            box-shadow: var(--shadow-hover);
+        }
+        .news-date {
+            font-size: 13px;
+            color: var(--primary-light);
+            margin-bottom: 8px;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+        }
+        .news-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            height: 54px;
+            margin-bottom: 12px;
+        }
+        .news-summary {
+            font-size: 14px;
+            color: var(--text-sub);
+            line-height: 1.7;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            flex: 1;
+        }
+        .news-link {
+            margin-top: auto;
+            padding-top: 16px;
+            font-size: 14px;
+            color: var(--text-sub);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: var(--transition);
+        }
+        .news-link:hover {
+            color: var(--secondary);
+        }
+        /* ===== FAQ模块 ===== */
+        #section-faq {
+            background: linear-gradient(180deg, #0B0F1A 0%, #0E1320 100%);
+        }
+        .faq-list {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .faq-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-card);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .faq-item:hover {
+            border-color: rgba(79, 124, 255, 0.3);
+            box-shadow: var(--shadow-card);
+        }
+        .faq-question {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 20px 24px;
+            cursor: pointer;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--primary-light);
+            transition: var(--transition);
+            user-select: none;
+        }
+        .faq-question i {
+            font-size: 20px;
+            color: var(--primary);
+            width: 24px;
+            text-align: center;
+        }
+        .faq-question::after {
+            content: '\f107';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            margin-left: auto;
+            transition: transform 0.3s;
+            color: var(--text-sub);
+        }
+        .faq-item.active .faq-question::after {
+            transform: rotate(180deg);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+        }
+        .faq-item.active .faq-answer {
+            max-height: 600px;
+        }
+        .faq-answer-inner {
+            padding: 20px 24px 24px;
+            color: var(--text-sub);
+            font-size: 15px;
+            line-height: 1.9;
+        }
+        .faq-answer-inner ul {
+            margin-left: 20px;
+            margin-top: 8px;
+        }
+        .faq-answer-inner li {
+            margin-bottom: 6px;
+        }
+        /* ===== 评论留言模块 ===== */
+        #section-comment {
+            background: #0B0F1A;
+        }
+        .comment-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 32px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--radius-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 32px;
+            box-shadow: var(--shadow-card);
+        }
+        .comment-form {
+            flex: 0 0 360px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: var(--radius-card);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .comment-form input,
+        .comment-form textarea {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 14px 16px;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: var(--transition);
+        }
+        .comment-form input:focus,
+        .comment-form textarea:focus {
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .comment-form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        .comment-form button {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            padding: 14px 28px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            align-self: flex-start;
+        }
+        .comment-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(79, 124, 255, 0.4);
+        }
+        .comment-list {
+            flex: 1;
+            max-height: 600px;
+            overflow-y: auto;
+            padding-right: 8px;
+            scroll-behavior: smooth;
+        }
+        .comment-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        .comment-list::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .comment-list::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+        }
+        .comment-item {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: var(--transition);
+        }
+        .comment-item:hover {
+            border-color: rgba(79, 124, 255, 0.15);
+            background: rgba(255, 255, 255, 0.06);
+        }
+        .comment-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+        .comment-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #fff;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .comment-user {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+        .comment-time {
+            margin-left: auto;
+            font-size: 12px;
+            color: var(--text-sub);
+        }
+        .comment-tag-row {
+            margin-bottom: 8px;
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .comment-tag {
+            font-size: 11px;
+            padding: 2px 10px;
+            border-radius: 50px;
+            background: rgba(79, 124, 255, 0.15);
+            color: var(--primary-light);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .comment-text {
+            font-size: 14px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 12px;
+        }
+        .comment-actions {
+            display: flex;
+            gap: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            padding-top: 12px;
+        }
+        .comment-actions span {
+            font-size: 13px;
+            color: var(--text-sub);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .comment-actions span:hover {
+            color: var(--primary-light);
+        }
+        .comment-loadmore {
+            text-align: center;
+            padding: 20px 0;
+            color: var(--text-sub);
+            font-size: 14px;
+        }
+        .comment-loadmore i {
+            display: block;
+            margin-top: 4px;
+            animation: bounceDown 2s infinite;
+        }
+        @keyframes bounceDown {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(4px);
+            }
+        }
+        /* ===== 页脚 ===== */
+        #site-footer {
+            background: #080B14;
+            padding: 40px 24px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        #site-footer p {
+            color: var(--text-sub);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+        #site-footer a {
+            color: var(--primary-light);
+        }
+        /* ===== 响应式 ===== */
+        @media (max-width: 992px) {
+            .hero-container {
+                flex-direction: column;
+                gap: 40px;
+                text-align: center;
+            }
+            .hero-left {
+                align-items: center;
+            }
+            .hero-desc {
+                max-width: 100%;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .advantage-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .video-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .comment-container {
+                flex-direction: column;
+            }
+            .comment-form {
+                flex: none;
+                width: 100%;
+            }
+        }
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            .nav-container {
+                padding: 0 16px;
+            }
+            .logo-text {
+                font-size: 18px;
+            }
+            #hero-banner {
+                padding-top: 100px;
+                min-height: auto;
+            }
+            .hero-left h1 {
+                font-size: 28px;
+            }
+            .hero-desc {
+                font-size: 15px;
+            }
+            .browser-window {
+                transform: none;
+                max-width: 100%;
+            }
+            .window-body {
+                min-height: 200px;
+            }
+            section {
+                padding: 60px 16px;
+            }
+            .advantage-grid,
+            .video-grid,
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            .advantage-card {
+                border-radius: var(--radius-pill);
+            }
+            .news-card {
+                min-height: auto;
+            }
+            .comment-container {
+                padding: 16px;
+            }
+        }
+        @media (max-width: 480px) {
+            .hero-badge-group {
+                justify-content: center;
+            }
+            .browser-window {
+                overflow-x: auto;
+            }
+            .window-body {
+                min-width: 480px;
+            }
+            .btn-primary,
+            .btn-secondary {
+                padding: 10px 24px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 背景粒子Canvas -->
+    <canvas id="bg-particles"></canvas>
+    <!-- 滚动进度条 -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <!-- ===== 顶部导航栏 ===== -->
+    <header id="site-header">
+        <nav class="nav-container" aria-label="主导航">
+            <a href="#" class="nav-logo" aria-label="免费下载x首页">
+                <span class="logo-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                </span>
+                <span class="logo-text">影视飓风</span>
+            </a>
+            <div class="nav-menu">
+                <a href="#section-advantage">核心优势</a>
+                <a href="#section-video">精选视频</a>
+                <a href="#section-news">相关资讯</a>
+                <a href="#section-faq">常见问题</a>
+                <a href="#section-comment">留言</a>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <!-- ===== 首屏Banner ===== -->
+        <section id="hero-banner" aria-label="首屏展示">
+            <div class="hero-container">
+                <div class="hero-left">
+                    <div class="hero-tag"><i class="fas fa-rocket"></i>创作者首选素材资源平台</div>
+                    <h1>免费下载x<br>激发创作无限可能</h1>
+                    <p class="hero-desc">海量高清视频素材、4K影视模板、原创音效一站式获取。赋能每一位影视创作者，让灵感快速落地成片。</p>
+                    <div class="hero-badge-group">
+                        <span class="hero-badge">4K超清</span>
+                        <span class="hero-badge">原创素材</span>
+                        <span class="hero-badge">智能检索</span>
+                        <span class="hero-badge">极速下载</span>
+                    </div>
+                    <div class="hero-buttons">
+                        <a href="#section-video" class="btn-primary">立即体验</a>
+                        <a href="#section-advantage" class="btn-secondary">浏览素材库</a>
+                    </div>
+                </div>
+                <div class="hero-right">
+                    <div class="browser-window" aria-hidden="true">
+                        <div class="window-top-bar">
+                            <span class="dot dot-red"></span>
+                            <span class="dot dot-yellow"></span>
+                            <span class="dot dot-green"></span>
+                            <span class="window-title">素材库控制台</span>
+                        </div>
+                        <div class="window-body">
+                            <div class="window-left">
+                                <div class="product-icon"><i class="fas fa-play"></i></div>
+                                <span>素材库Pro</span>
+                            </div>
+                            <div class="window-center">
+                                <svg viewBox="0 0 120 120">
+                                    <circle cx="60" cy="60" r="50" stroke="#1f2937" stroke-width="8" fill="none"/>
+                                    <circle cx="60" cy="60" r="50" stroke="#4F7CFF" stroke-width="8" fill="none"
+                                            stroke-dasharray="314" stroke-dashoffset="80" stroke-linecap="round">
+                                        <animate attributeName="stroke-dashoffset" from="314" to="80" dur="2s" fill="freeze"/>
+                                    </circle>
+                                    <text x="60" y="50" text-anchor="middle" fill="#fff" font-size="18" font-weight="bold">75%</text>
+                                    <text x="60" y="70" text-anchor="middle" fill="#8A92A6" font-size="10">已加载</text>
+                                </svg>
+                            </div>
+                            <div class="window-right">
+                                <div class="data-item"><span class="data-label">已用空间</span><div class="data-value">356G</div></div>
+                                <div class="data-item"><span class="data-label">素材总数</span><div class="data-value">12,480</div></div>
+                                <div class="data-item"><span class="data-label">今日更新</span><div class="data-value">+86</div></div>
+                                <div class="data-item"><span class="data-label">下载速度</span><div class="data-value">48.6M</div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ===== 核心优势模块 ===== -->
+        <section id="section-advantage" aria-label="核心优势">
+            <div class="section-inner">
+                <div class="section-header">
+                    <h2>为什么选择影视飓风素材库？</h2>
+                    <p>六大核心优势，为创作者保驾护航</p>
+                </div>
+                <div class="advantage-grid">
+                    <article class="advantage-card">
+                        <div class="advantage-icon"><i class="fas fa-database"></i></div>
+                        <h3>海量资源库</h3>
+                        <p>汇聚超50万组高清视频素材与原创模板，覆盖全品类创作需求。</p>
+                    </article>
+                    <article class="advantage-card">
+                        <div class="advantage-icon"><i class="fas fa-film"></i></div>
+                        <h3>4K超清画质</h3>
+                        <p>全站素材均支持4K 60帧超清输出，满足电影级制作标准。</p>
+                    </article>
+                    <article class="advantage-card">
+                        <div class="advantage-icon"><i class="fas fa-magnifying-glass"></i></div>
+                        <h3>智能检索</h3>
+                        <p>AI语义检索+多维度标签筛选，精准定位目标素材。</p>
+                    </article>
+                    <article class="advantage-card">
+                        <div class="advantage-icon"><i class="fas fa-bolt"></i></div>
+                        <h3>高速下载</h3>
+                        <p>自建CDN加速节点，峰值下载速度可达80MB/s。</p>
+                    </article>
+                    <article class="advantage-card">
+                        <div class="advantage-icon"><i class="fas fa-shield-halved"></i></div>
+                        <h3>原创保障</h3>
+                        <p>素材均由专业团队制作，提供完整授权证明。</p>
+                    </article>
+                    <article class="advantage-card">
+                        <div class="advantage-icon"><i class="fas fa-rotate"></i></div>
+                        <h3>每日更新</h3>
+                        <p>每天新增超200组素材，紧跟热点创作需求。</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <!-- ===== 精选视频模块 ===== -->
+        <section id="section-video" aria-label="精选视频">
+            <div class="section-inner">
+                <div class="section-header">
+                    <h2>精选视频 <span style="color: var(--secondary);">· 灵感风向标</span></h2>
+                    <p>编辑精选的优质素材，助你快速找到创作灵感</p>
+                </div>
+                <div class="video-grid">
+                    <article class="video-card">
+                        <div class="video-thumbnail" style="background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);">
+                            <span class="tag-cat"><i class="fas fa-city"></i> 城市</span>
+                            <div class="play-btn"><i class="fas fa-play"></i></div>
+                            <span class="video-duration">02:36</span>
+                        </div>
+                        <div class="video-info">
+                            <h3 class="video-title">城市夜景航拍精选</h3>
+                            <p class="video-desc">4K 60帧城市夜景航拍镜头，包含浦东陆家嘴、北京CBD、广州珠江新城等地标。</p>
+                            <div class="video-meta"><span><i class="fas fa-play"></i> 32.5万</span><span><i class="fas fa-thumbs-up"></i> 1.2万</span></div>
+                            <div class="video-tags"><span class="tag-video">4K</span><span class="tag-video">航拍</span><span class="tag">城市</span></div>
+                        </div>
+                    </article>
+                    <article class="video-card">
+                        <div class="video-thumbnail" style="background: linear-gradient(135deg, #134e5e, #71b280);">
+                            <span class="tag-cat"><i class="fas fa-leaf"></i> 自然</span>
+                            <div class="play-btn"><i class="fas fa-play"></i></div>
+                            <span class="video-duration">03:12</span>
+                        </div>
+                        <div class="video-info">
+                            <h3 class="video-title">自然生态纪录片素材</h3>
+                            <p class="video-desc">亚马逊雨林生态实拍，高清动物特写与植被细节，适合自然类纪录片。</p>
+                            <div class="video-meta"><span><i class="fas fa-play"></i> 18.2万</span><span><i class="fas fa-thumbs-up"></i> 8600</span></div>
+                            <div class="video-tags"><span class="tag-video">实拍</span><span class="tag">自然</span><span class="tag">纪录片</span></div>
+                        </div>
+                    </article>
+                    <article class="video-card">
+                        <div class="video-thumbnail" style="background: linear-gradient(135deg, #41295a, #2F0743);">
+                            <span class="tag-cat"><i class="fas fa-mask"></i> 古风</span>
+                            <div class="play-btn"><i class="fas fa-play"></i></div>
+                            <span class="video-duration">01:58</span>
+                        </div>
+                        <div class="video-info">
+                            <h3 class="video-title">国风古装情感片段</h3>
+                            <p class="video-desc">古装剧情感戏氛围素材，包含庭院深闺、雨巷回眸等经典场景。</p>
+                            <div class="video-meta"><span><i class="fas fa-play"></i> 25.7万</span><span><i class="fas fa-thumbs-up"></i> 2.1万</span></div>
+                            <div class="video-tags"><span class="tag-video">古风</span><span class="tag">情感</span><span class="tag">氛围</span></div>
+                        </div>
+                    </article>
+                    <article class="video-card">
+                        <div class="video-thumbnail" style="background: linear-gradient(135deg, #000428, #004e92);">
+                            <span class="tag-cat"><i class="fas fa-atom"></i> 科幻</span>
+                            <div class="play-btn"><i class="fas fa-play"></i></div>
+                            <span class="video-duration">04:05</span>
+                        </div>
+                        <div class="video-info">
+                            <h3 class="video-title">科幻特效合成背景</h3>
+                            <p class="video-desc">未来城市、星际穿越、量子特效等科幻元素4K素材，支持绿幕抠像。</p>
+                            <div class="video-meta"><span><i class="fas fa-play"></i> 41.3万</span><span><i class="fas fa-thumbs-up"></i> 3.4万</span></div>
+                            <div class="video-tags"><span class="tag-video">科幻</span><span class="tag">特效</span><span class="tag">4K</span></div>
+                        </div>
+                    </article>
+                    <article class="video-card">
+                        <div class="video-thumbnail" style="background: linear-gradient(135deg, #c94b4b, #4b134f);">
+                            <span class="tag-cat"><i class="fas fa-utensils"></i> 美食</span>
+                            <div class="play-btn"><i class="fas fa-play"></i></div>
+                            <span class="video-duration">02:20</span>
+                        </div>
+                        <div class="video-info">
+                            <h3 class="video-title">美食微距拍摄特辑</h3>
+                            <p class="video-desc">中餐料理微距特写，汤汁沸腾、食材切配、火焰翻炒等诱人瞬间。</p>
+                            <div class="video-meta"><span><i class="fas fa-play"></i> 22.8万</span><span><i class="fas fa-thumbs-up"></i> 1.8万</span></div>
+                            <div class="video-tags"><span class="tag-video">美食</span><span class="tag">微距</span><span class="tag">特写</span></div>
+                        </div>
+                    </article>
+                    <article class="video-card">
+                        <div class="video-thumbnail" style="background: linear-gradient(135deg, #0F2027, #203A43);">
+                            <span class="tag-cat"><i class="fas fa-person-running"></i> 运动</span>
+                            <div class="play-btn"><i class="fas fa-play"></i></div>
+                            <span class="video-duration">03:48</span>
+                        </div>
+                        <div class="video-info">
+                            <h3 class="video-title">极限运动高帧率镜头</h3>
+                            <p class="video-desc">滑雪、攀岩、跑酷、骑行等极限运动120fps慢动作素材。</p>
+                            <div class="video-meta"><span><i class="fas fa-play"></i> 15.6万</span><span><i class="fas fa-thumbs-up"></i> 9200</span></div>
+                            <div class="video-tags"><span class="tag-video">高帧率</span><span class="tag">运动</span><span class="tag">慢动作</span></div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <!-- ===== 相关资讯模块 ===== -->
+        <section id="section-news" aria-label="相关资讯">
+            <div class="section-inner">
+                <div class="section-header">
+                    <h2>相关资讯</h2>
+                    <p>行业动态、功能更新与创作灵感一站掌握</p>
+                    <div class="section-divider"></div>
+                </div>
+                <!-- 日期由后端接口动态提供：选取2026年当年&近90天数据，按时间倒序排列 -->
+                <div class="news-grid">
+                    <article class="news-card">
+                        <div class="news-date">2026-03-12</div>
+                        <h3 class="news-title">影视飓风素材库2026年春季新增4K航拍素材集</h3>
+                        <p class="news-summary">本季航拍素材覆盖全球30+城市地标，全部支持4K 60帧输出，为创作者提供更多镜头语言选择。</p>
+                        <a href="#" class="news-link">查看详情 →</a>
+                    </article>
+                    <article class="news-card">
+                        <div class="news-date">2026-03-05</div>
+                        <h3 class="news-title">短视频创作者必收！10组电影级调色LUT模板</h3>
+                        <p class="news-summary">影视飓风素材库上线全新调色LUT合集，涵盖青橙、暮色、日系、赛博朋克等风格，一键套用。</p>
+                        <a href="#" class="news-link">查看详情 →</a>
+                    </article>
+                    <article class="news-card">
+                        <div class="news-date">2026-03-01</div>
+                        <h3 class="news-title">素材库官网AI智能搜索功能全新升级</h3>
+                        <p class="news-summary">基于语义理解的检索系统正式上线，支持「雨天城市夜景」「复古胶片感」等模糊表达精准匹配。</p>
+                        <a href="#" class="news-link">查看详情 →</a>
+                    </article>
+                    <article class="news-card">
+                        <div class="news-date">2026-02-28</div>
+                        <h3 class="news-title">影视飓风推出原创音效包，覆盖100+常见场景</h3>
+                        <p class="news-summary">新一代音效库收录自然、城市、机械、人声等8大类共10万+组音效，48kHz/24bit高保真。</p>
+                        <a href="#" class="news-link">查看详情 →</a>
+                    </article>
+                    <article class="news-card">
+                        <div class="news-date">2026-02-15</div>
+                        <h3 class="news-title">4K 120帧高帧率素材使用指南与案例分享</h3>
+                        <p class="news-summary">官方团队详解高帧率素材的剪辑技巧、硬件需求及适用场景，帮助创作者充分发挥素材优势。</p>
+                        <a href="#" class="news-link">查看详情 →</a>
+                    </article>
+                    <article class="news-card">
+                        <div class="news-date">2026-01-30</div>
+                        <h3 class="news-title">素材库官方回应：关于版权与商业使用常见疑问</h3>
+                        <p class="news-summary">针对用户普遍关心的商用授权、署名要求、禁止转售等条款进行官方说明。</p>
+                        <a href="#" class="news-link">查看详情 →</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <!-- ===== 常见问题FAQ模块 ===== -->
+        <section id="section-faq" aria-label="常见问题">
+            <div class="section-inner">
+                <div class="section-header">
+                    <h2>常见问题</h2>
+                    <p>关于素材库，你可能想知道的一切</p>
+                </div>
+                <div class="faq-list">
+                    <!-- FAQ 1 -->
+                    <div class="faq-item active">
+                        <div class="faq-question"><i class="fas fa-circle-question"></i> 免费下载x的素材能否用于商业项目？</div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <ul>
+                                    <li>官方所有素材均附带完整商业授权协议，可放心用于广告、影视剧、短视频等商业项目。</li>
+                                    <li>部分高端4K素材需订阅企业版或单独授权，购买时页面会明确标注授权范围。</li>
+                                    <li>使用素材进行公开传播时，需在片尾署名「免费下载x提供」。</li>
+                                    <li>严格禁止将素材本身（或未编辑原始文件）进行转售、二次分发或上传至其他素材平台。</li>
+                                    <li>授权范围覆盖中国大陆及港澳台地区，海外项目建议提前联系官方确认国际授权。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- FAQ 2 -->
+                    <div class="faq-item">
+                        <div class="faq-question"><i class="fas fa-magnifying-glass"></i> 如何快速找到适合影视级制作的4K实拍素材？</div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <ul>
+                                    <li>使用顶部搜索栏，输入场景关键词（如「夜景」「雪山」）并勾选「4K」+「实拍」双重筛选条件。</li>
+                                    <li>在素材分类页左侧滤镜中选择「分辨率=4K」「类型=实拍」，即可精确锁定候选素材。</li>
+                                    <li>官网「灵感推荐」板块每日精选高质感实拍片段，是刷素材找灵感的高效入口。</li>
+                                    <li>支持按拍摄设备（如RED、ARRI）筛选，专业团队可搜索特定机型拍摄的素材。</li>
+                                    <li>利用「以图搜图」功能，上传参考图即可快速匹配色调、构图相近的实拍素材。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- FAQ 3 -->
+                    <div class="faq-item">
+                        <div class="faq-question"><i class="fas fa-desktop"></i> 素材库官网的模板兼容哪些剪辑软件？</div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <ul>
+                                    <li>官方模板原生兼容 Premiere Pro、After Effects、Final Cut Pro 三款主流桌面端剪辑软件。</li>
+                                    <li>达芬奇调色模板提供 .drx 格式文件，可通过达芬奇「导入调色预设」直接使用。</li>
+                                    <li>剪映专用模板支持手机端直接导入，并通过剪映云同步到电脑端继续编辑。</li>
+                                    <li>所有模板页面均附带详细的安装说明视频与图文教程，新手也能快速上手。</li>
+                                    <li>如果软件版本较旧，建议先升级到官方最新版，避免模板兼容性报错。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- FAQ 4 -->
+                    <div class="faq-item">
+                        <div class="faq-question"><i class="fas fa-download"></i> 下载大体积4K素材时如何保证下载稳定？</div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <ul>
+                                    <li>推荐使用 Chrome 或 Edge 浏览器，并关闭其他高占用带宽的应用（如在线视频、云同步）。</li>
+                                    <li>在官网「下载管理器」中开启多线程加速，普通浏览器下载可提升 60% 以上速度。</li>
+                                    <li>安装官方桌面客户端后支持断点续传，即使网络中断也能自动从断点处继续下载。</li>
+                                    <li>选择非高峰时段（如凌晨 2:00-7:00）下载，避开全国通用带宽拥堵期。</li>
+                                    <li>若连续多次失败，可提交工单描述具体素材名称，技术人员会提供专属下载通道。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- FAQ 5 -->
+                    <div class="faq-item">
+                        <div class="faq-question"><i class="fas fa-music"></i> 影视飓风素材库是否提供原创音效素材？</div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <ul>
+                                    <li>素材库设有独立「音效专区」，当前已收录超过 10 万组原创音效文件。</li>
+                                    <li>音效分类覆盖自然声、城市声、机械声、人声、打击乐、氛围垫等八大类别。</li>
+                                    <li>全部音效采用 48kHz / 24bit 高保真采样率，满足影视广播级制作标准。</li>
+                                    <li>支持在线波形预览与试听，确认满意后一键下载，无需额外付费。</li>
+                                    <li>每月 15 日固定更新一批全新原创音效，也支持根据创作者需求做定制录制。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- FAQ 6 -->
+                    <div class="faq-item">
+                        <div class="faq-question"><i class="fas fa-bell"></i> 如何第一时间获取素材库的上新通知？</div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <ul>
+                                    <li>注册官网账号并开启「站内消息」与「邮件订阅」，每次上新都会收到超短链接推送。</li>
+                                    <li>关注官方微信公众号「影视飓风素材库」，每天早 8 点发布当日素材更新清单。</li>
+                                    <li>加入创作者官方 QQ 群：430742015，上新公告与管理员互动答疑实时同步。</li>
+                                    <li>订阅官网 RSS 源：/feed.xml，使用第三方阅读器接收实时素材动态。</li>
+                                    <li>下载官方移动端 App 并开启「待上架预告」，可提前 24 小时看到即将发布的素材封面。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ===== 评论留言模块 ===== -->
+        <section id="section-comment" aria-label="用户评论留言">
+            <div class="section-inner">
+                <div class="section-header">
+                    <h2>用户留言板</h2>
+                    <p>来自创作者们的声音，期待你的参与</p>
+                    <div class="section-divider"></div>
+                </div>
+                <div class="comment-container">
+                    <!-- 左侧发布留言表单 -->
+                    <div class="comment-form">
+                        <input type="text" placeholder="你的昵称" maxlength="20" aria-label="昵称">
+                        <textarea placeholder="写下你对本站剧集、功能的看法与建议..." aria-label="留言内容"></textarea>
+                        <button type="button" aria-label="发布留言"><i class="fas fa-arrow-up"></i> 发布留言</button>
+                    </div>
+                    <!-- 右侧历史评论滚动列表 -->
+                    <div class="comment-list" id="commentList">
+                        <!-- 评论由JS动态渲染 -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- ===== 网站页脚 ===== -->
+    <footer id="site-footer">
+        <div class="section-inner">
+            <p>© 2026 免费下载x · 让创作更简单</p>
+            <p style="margin-top:4px;">本站所有素材资源仅供注册会员合法使用，未经授权禁止商用、转载或转售。请遵守《中华人民共和国著作权法》及相关国际公约。</p>
+            <p style="margin-top:4px;"><a href="#">隐私政策</a> | <a href="#">用户协议</a> | <a href="#">联系我们</a></p>
+        </div>
+    </footer>
+    <!-- ===== 结构化数据 SEO：FAQPage ===== -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [{
+            "@type": "Question",
+            "name": "免费下载x的素材能否用于商业项目？",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "官方所有素材均附带完整商业授权协议，可放心用于广告、影视剧、短视频等商业项目。部分高端4K素材需订阅企业版或单独授权。使用时需在片尾署名免费下载x提供。严格禁止将素材本身进行转售或二次分发。"
+            }
+        }, {
+            "@type": "Question",
+            "name": "如何快速找到适合影视级制作的4K实拍素材？",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "使用顶部搜索栏输入场景关键词并勾选'4K'+'实拍'筛选条件。在分类页选择分辨率为4K、类型为实拍。官网灵感推荐板块每日精选高质感实拍片段。支持按拍摄设备筛选。利用以图搜图功能可快速匹配类似素材。"
+            }
+        }, {
+            "@type": "Question",
+            "name": "素材库官网的模板兼容哪些剪辑软件？",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "官方模板原生兼容Premiere Pro、After Effects、Final Cut Pro。达芬奇调色模板提供.drx格式导入。剪映专用模板支持移动端直接使用。所有模板附带详细安装说明视频。"
+            }
+        }, {
+            "@type": "Question",
+            "name": "下载大体积4K素材时如何保证下载稳定？",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "推荐使用Chrome或Edge浏览器，关闭其他占用带宽的应用。在官网下载管理器中开启多线程加速。安装官方客户端支持断点续传。选择非高峰时段下载。遇问题可提交工单获得专属通道。"
+            }
+        }, {
+            "@type": "Question",
+            "name": "影视飓风素材库是否提供原创音效素材？",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "素材库设有音效专区，收录超10万组原创音效。覆盖自然声、城市声、机械声、人声等八大类别。全部音效采用48kHz/24bit高保真采样率。支持在线试听和预览。每月15日固定更新一批全新音效。"
+            }
+        }, {
+            "@type": "Question",
+            "name": "如何第一时间获取素材库的上新通知？",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "注册官网账号开启站内消息与邮件订阅。关注官方微信公众号。加入创作者QQ群。订阅RSS源。下载移动端App获取待上架预告。"
+            }
+        }]
+    }
+    </script>
+    <!-- ===== 结构化数据 SEO：VideoObject ===== -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        "name": "视频素材库精选合集",
+        "description": "包含城市夜景航拍、自然生态、国风古装、科幻特效、美食微距、极限运动等高质量4K视频素材精选。",
+        "thumbnailUrl": "https://www.example.com/thumbnails/video-collection.jpg",
+        "uploadDate": "2026-03-10",
+        "duration": "PT18M59S",
+        "interactionStatistic": {
+            "@type": "InteractionCounter",
+            "interactionType": { "@type": "WatchAction" },
+            "userInteractionCount": 156000
+        }
+    }
+    </script>
+    <!-- ===== 结构化数据 SEO：Article ===== -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "影视飓风素材库资讯动态",
+        "description": "影视飓风素材库最新资讯及行业动态，涵盖功能更新、素材上新、版权说明等创作者关心的内容。",
+        "datePublished": "2026-03-12",
+        "dateModified": "2026-03-12",
+        "author": {
+            "@type": "Organization",
+            "name": "影视飓风素材库"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "免费下载x"
+        }
+    }
+    </script>
+    <!-- ===== 自定义JavaScript ===== -->
+    <script>
+        /* 滚动进度条 */
+        const scrollProgress = document.getElementById('scrollProgress');
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const percent = (scrollTop / scrollHeight) * 100;
+            scrollProgress.style.width = percent + '%';
+        });
+        /* 背景粒子系统 */
+        const canvas = document.getElementById('bg-particles');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+        const particles = [];
+        for (let i = 0; i < 60; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 2 + 0.5,
+                vx: (Math.random() - 0.5) * 0.4,
+                vy: (Math.random() - 0.5) * 0.4,
+                color: Math.random() > 0.5 ? 'rgba(79,124,255,0.5)' : 'rgba(255,138,92,0.4)'
+            });
+        }
+        function drawParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.fill();
+                p.x += p.vx;
+                p.y += p.vy;
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+            });
+            requestAnimationFrame(drawParticles);
+        }
+        drawParticles();
+        /* FAQ手风琴交互 */
+        document.querySelectorAll('.faq-item').forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+        /* 评论数据（50条随机生成，近30天内时间戳，按时间倒序） */
+        const commentData = [
+            { nick: '追剧小旋风', avatar: '影', tag: '热议', text: '素材库的4K画质真心赞，下载速度也够快，体验很好！', likes: 128, replies: 12, time: '2026-03-15 14:32' },
+            { nick: '剪辑师阿凯', avatar: '剪', tag: '热门', text: '希望多上一些古风类的视频素材，最近在剪古装短剧。', likes: 86, replies: 5, time: '2026-03-15 13:05' },
+            { nick: '光影旅人', avatar: '光', tag: '观点', text: '搜索功能很强大，输入关键词秒出结果，效率高多了。', likes: 245, replies: 18, time: '2026-03-15 11:47' },
+            { nick: '素材收藏家', avatar: '藏', tag: '好评', text: '下载了一个城市夜景模板，剪辑出来效果惊艳！', likes: 310, replies: 22, time: '2026-03-15 10:20' },
+            { nick: '视频创作猿', avatar: '创', tag: '催更', text: '界面很清爽，没有广告，就是希望更新频率再快点！', likes: 54, replies: 3, time: '2026-03-15 09:12' },
+            { nick: '后期小能手', avatar: '后', tag: '理性', text: '建议增加一些免费素材专区，方便新手学习练手。', likes: 92, replies: 7, time: '2026-03-14 23:58' },
+            { nick: '影视探秘者', avatar: '探', tag: '讨论', text: '4K素材真的很占空间，希望提供代理文件下载选项。', likes: 41, replies: 9, time: '2026-03-14 22:34' },
+            { nick: '4K视觉控', avatar: '4K', tag: '热门', text: '最近更新的航拍素材很给力，质量超高，每一帧都是壁纸级。', likes: 178, replies: 15, time: '2026-03-14 20:55' },
+            { nick: '片场小助理', avatar: '片', tag: '热议', text: '素材分类很细致，找素材比之前省了一半时间。', likes: 66, replies: 4, time: '2026-03-14 19:30' },
+            { nick: '纪录片爱好者', avatar: '记', tag: '观点', text: '为什么下载大文件偶尔会中断？希望能优化断点续传。', likes: 23, replies: 10, time: '2026-03-14 18:22' },
+            { nick: '广告导演老赵', avatar: '导', tag: '好评', text: '商用授权清晰，不用担心版权问题，这点非常放心。', likes: 203, replies: 11, time: '2026-03-14 16:45' },
+            { nick: 'B站UP主', avatar: 'UP', tag: '催更', text: '最近在做影视解说，素材库的片段太方便了！', likes: 87, replies: 6, time: '2026-03-14 15:10' },
+            { nick: '剪辑新手阿黛', avatar: '黛', tag: '讨论', text: '请问4K HDR素材在普通显示器上看会偏色吗？', likes: 32, replies: 14, time: '2026-03-14 13:33' },
+            { nick: '独立制片人', avatar: '独', tag: '理性', text: '企业版价格有点高，但素材质量确实对得起这个价。', likes: 115, replies: 8, time: '2026-03-14 11:29' },
+            { nick: '短视频操盘手', avatar: '短', tag: '热门', text: '抖音上爆火的素材这里几乎都有，效率翻倍！', likes: 264, replies: 19, time: '2026-03-14 10:15' },
+            { nick: '调色师阿泽', avatar: '调', tag: '好评', text: 'LUT模板太完美了，省了我很大功夫。感谢影视飓风！', likes: 156, replies: 9, time: '2026-03-14 08:50' },
+            { nick: '摄影师大熊', avatar: '熊', tag: '热议', text: '希望多一些生态类素材，最近在做自然纪录片项目。', likes: 49, replies: 5, time: '2026-03-14 07:38' },
+            { nick: '清江映画', avatar: '清', tag: '讨论', text: '素材导出的命名规则是自动生成的吗？很好奇。', likes: 18, replies: 5, time: '2026-03-13 23:14' },
+            { nick: '剪影少年', avatar: '剪', tag: '催更', text: '官方的抖音账号还会发素材预告，记得关注！', likes: 73, replies: 2, time: '2026-03-13 21:40' },
+            { nick: '风月无边', avatar: '风', tag: '观点', text: '手机端APP什么时候能支持素材预览？期待更新。', likes: 61, replies: 7, time: '2026-03-13 20:05' },
+            { nick: '老猫玩剪辑', avatar: '猫', tag: '理性', text: '下载速度确实比之前快多了，服务器升级挺明显的。', likes: 88, replies: 3, time: '2026-03-13 19:23' },
+            { nick: '东京塔的夜晚', avatar: '东', tag: '热议', text: '求更多日本街景素材！拍得非常有感觉！', likes: 134, replies: 6, time: '2026-03-13 17:57' },
+            { nick: '视界探索者', avatar: '视', tag: '好评', text: '动画模板库里的MG动画素材质量很高，已多次购买。', likes: 94, replies: 4, time: '2026-03-13 16:22' },
+            { nick: '雾里看花', avatar: '雾', tag: '讨论', text: '有些老素材什么时候能修复一下？有几处明显的闪烁。', likes: 15, replies: 8, time: '2026-03-13 14:36' },
+            { nick: '胶片时代', avatar: '胶', tag: '观点', text: '希望增加胶片颗粒模拟素材，现在很流行复古风。', likes: 102, replies: 6, time: '2026-03-13 13:09' },
+            { nick: '视频猫腻', avatar: '猫', tag: '热门', text: '这轮更新太良心了，新增的粒子素材直接包了三个项目！', likes: 189, replies: 16, time: '2026-03-13 11:55' },
+            { nick: '南方野生菌', avatar: '菌', tag: '催更', text: '催更旅游专题素材！想去云南拍摄但暂时去不了。', likes: 77, replies: 4, time: '2026-03-13 10:18' },
+            { nick: '极简主义剪辑', avatar: '简', tag: '理性', text: 'UI设计清爽不干扰创作，这点值得点赞。', likes: 55, replies: 2, time: '2026-03-13 09:01' },
+            { nick: '赛博碎片', avatar: '赛', tag: '热议', text: '赛博朋克风格模板太带感了！多来点这种风格的！', likes: 220, replies: 12, time: '2026-03-12 23:44' },
+            { nick: '林间小鹿', avatar: '鹿', tag: '观点', text: '会员权益划分清晰，非会员也能下载部分素材，很好。', likes: 68, replies: 3, time: '2026-03-12 22:12' },
+            { nick: '深夜剪辑师', avatar: '深', tag: '好评', text: '凌晨3点下载速度居然还是满速，太惊艳了！', likes: 141, replies: 5, time: '2026-03-12 21:38' },
+            { nick: '银河制片人', avatar: '银', tag: '讨论', text: '建议和更多独立导演合作，上线一些独家作品。', likes: 46, replies: 7, time: '2026-03-12 20:21' },
+            { nick: '大白兔奶糖', avatar: '兔', tag: '催更', text: '可可爱爱的动画素材多来点！做短视频超好用！', likes: 83, replies: 4, time: '2026-03-12 18:56' },
+            { nick: '长风破浪', avatar: '长', tag: '理性', text: '稳定性比一个月前好多了，提工单响应也很快。', likes: 58, replies: 2, time: '2026-03-12 17:10' },
+            { nick: '影迷小七', avatar: '七', tag: '热议', text: '什么时候上架王家卫风格的调色模板？跪求！', likes: 172, replies: 11, time: '2026-03-12 15:45' },
+            { nick: '独立电影人', avatar: '独', tag: '观点', text: '素材库对于小成本独立电影帮助太大了，支持！', likes: 112, replies: 6, time: '2026-03-12 14:05' },
+            { nick: '剪辑路上', avatar: '路', tag: '好评', text: '看完教程视频就上手了，模板说明写得很清楚。', likes: 39, replies: 1, time: '2026-03-12 13:20' },
+            { nick: '风吹麦浪', avatar: '麦', tag: '热门', text: '那个乡村稻田的实拍素材，简直是我的影片的点睛之笔！', likes: 156, replies: 13, time: '2026-03-12 11:33' },
+            { nick: '橘子海', avatar: '橘', tag: '讨论', text: '希望支持更多国外影视平台的封装格式。', likes: 22, replies: 5, time: '2026-03-12 10:07' },
+            { nick: '设计师小莫', avatar: '莫', tag: '理性', text: '作为平面设计师，偶尔也需要视频素材，这里很全。', likes: 44, replies: 3, time: '2026-03-12 09:18' },
+            { nick: '大伟爱电影', avatar: '伟', tag: '热议', text: '电影感的LUT太赞了！套上之后瞬间高级。', likes: 198, replies: 15, time: '2026-03-11 23:57' },
+            { nick: '土豆炖茄子', avatar: '豆', tag: '催更', text: '求更新美食类的4K背景视频！谢谢啦！', likes: 67, replies: 4, time: '2026-03-11 21:24' },
+            { nick: '山本文子', avatar: '山', tag: '观点', text: '中日韩素材都有，作为在华日企宣传片素材很合适。', likes: 29, replies: 3, time: '2026-03-11 20:11' },
+            { nick: '神秘人X', avatar: 'X', tag: '好评', text: '平台稳定、速度极快、素材好看，已经推荐给同事了。', likes: 88, replies: 5, time: '2026-03-11 18:44' },
+            { nick: '咩咩剪辑', avatar: '羊', tag: '热门', text: '古风BGM素材配上古装视频，效果绝绝子！', likes: 134, replies: 8, time: '2026-03-11 17:22' },
+            { nick: '编号89757', avatar: '编', tag: '讨论', text: '请问用你们的素材做NFT算转售吗？想确认一下。', likes: 25, replies: 10, time: '2026-03-11 15:01' },
+            { nick: '星辰大海', avatar: '星', tag: '热议', text: '希望提供更多星空延时摄影素材，太震撼了！', likes: 92, replies: 7, time: '2026-03-11 13:40' },
+            { nick: '追剧小达人', avatar: '追', tag: '催更', text: '每周更新能不能出个预告列表？提前规划选材。', likes: 56, replies: 4, time: '2026-03-11 12:14' },
+            { nick: '胶片拾荒者', avatar: '胶', tag: '观点', text: '老电影颗粒效果处理得比很多收费模板都好。', likes: 71, replies: 3, time: '2026-03-11 10:56' },
+            { nick: '南方的风', avatar: '南', tag: '理性', text: '有一说一，技术支持响应真的快，点赞。', likes: 50, replies: 2, time: '2026-03-11 09:32' }
+        ];
+        /* 评论渲染 */
+        const commentList = document.getElementById('commentList');
+        commentData.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'comment-item';
+            const tagIcons = {
+                '热议': 'fa-fire',
+                '热门': 'fa-chart-line',
+                '观点': 'fa-comment-dots',
+                '好评': 'fa-star',
+                '催更': 'fa-clock',
+                '讨论': 'fa-comments',
+                '理性': 'fa-scale-balanced',
+                '精彩': 'fa-wand-magic-sparkles'
+            };
+            const tagIcon = tagIcons[item.tag] || 'fa-comment';
+            div.innerHTML = `
+                <div class="comment-header">
+                    <span class="comment-avatar">${item.avatar}</span>
+                    <span class="comment-user">${item.nick}</span>
+                    <span class="comment-time">${item.time}</span>
+                </div>
+                <div class="comment-tag-row">
+                    <span class="comment-tag"><i class="fas ${tagIcon}"></i> ${item.tag}</span>
+                </div>
+                <p class="comment-text">${item.text}</p>
+                <div class="comment-actions">
+                    <span><i class="far fa-comment"></i> 回复</span>
+                    <span><i class="far fa-thumbs-up"></i> ${item.likes}</span>
+                    <span><i class="far fa-comment"></i> ${item.replies}</span>
+                </div>
+            `;
+            commentList.appendChild(div);
+        });
+        /* 评论列表底部提示 */
+        const loadMore = document.createElement('div');
+        loadMore.className = 'comment-loadmore';
+        loadMore.innerHTML = '向下滑动查看全部留言 <i class="fas fa-angle-double-down"></i>';
+        commentList.appendChild(loadMore);
+        /* 导航菜单高亮 */
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-menu a');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
